@@ -1,3 +1,4 @@
+import { Suspense } from 'react'
 import { redirect } from 'next/navigation'
 import Link from 'next/link'
 import Logo from '@/components/Logo'
@@ -9,6 +10,7 @@ import { InstallButton } from '@/components/InstallButton'
 import DashboardNav from './DashboardNav'
 import MobileTabBar from './MobileTabBar'
 import ResetDemoButton from './ResetDemoButton'
+import DemoBar from './DemoBar'
 import { isDemoOwner } from '@/lib/demo'
 
 export const metadata = {
@@ -53,6 +55,20 @@ export default async function DashboardLayout({
       })
     : null
 
+  // Demo sin login (088): barra fija + guía. Carlos es el barbero que la
+  // guía abre; su id cambia en cada reseteo, por eso se busca aquí.
+  const isDemo = isDemoOwner(user.email)
+  let demoCarlosId: string | null = null
+  if (isDemo) {
+    const { data: carlos } = await supabase
+      .from('barbers')
+      .select('id')
+      .eq('shop_id', shop.id)
+      .eq('name', 'Carlos')
+      .maybeSingle()
+    demoCarlosId = carlos?.id ?? null
+  }
+
   return (
     // pt-safe: el PWA usa status bar black-translucent + viewportFit
     // cover, así que el contenido se dibuja DEBAJO del reloj/notch del
@@ -66,6 +82,12 @@ export default async function DashboardLayout({
       <div className="print:hidden">
         <InstallButton variant="banner" />
       </div>
+
+      {isDemo && (
+        <Suspense fallback={null}>
+          <DemoBar shopId={shop.id} carlosId={demoCarlosId} />
+        </Suspense>
+      )}
 
       {!access.allowed && (
         <div className="print:hidden bg-nxtup-busy/15 border-b border-nxtup-busy/30 px-4 sm:px-6 py-2.5 text-sm">

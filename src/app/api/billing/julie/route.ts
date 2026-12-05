@@ -1,5 +1,6 @@
 import { after } from 'next/server'
 import { createClient } from '@/lib/supabase/server'
+import { demoBlockedResponse, isDemoOwner } from '@/lib/demo'
 import { createAdminClient } from '@/lib/supabase/admin'
 import { getStripe } from '@/lib/stripe'
 import { JULIE_LAUNCHED, priceIdForAddon, subscriptionPeriodEnd } from '@/lib/billing'
@@ -32,6 +33,7 @@ export async function POST(request: Request) {
     data: { user },
   } = await supabase.auth.getUser()
   if (!user) return Response.json({ error: 'No autenticado' }, { status: 401 })
+  if (isDemoOwner(user.email)) return demoBlockedResponse()
 
   let action: string | null = null
   try {

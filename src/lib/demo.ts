@@ -13,3 +13,12 @@ export const DEMO_SHOP_ID = '8581694a-71db-4185-a2ca-d662877d507a'
 export function isDemoOwner(email: string | null | undefined): boolean {
   return !!email && email.toLowerCase() === DEMO_OWNER_EMAIL
 }
+
+// La demo se abre sin contraseña (/demo/entrar): las rutas que gastan
+// dinero real (comprar números de Julie, Stripe) la rechazan con esto.
+export function demoBlockedResponse(): Response {
+  return Response.json(
+    { error: 'En la demo no se compran números ni se cobra nada. Crea tu cuenta para usarlo.' },
+    { status: 403 },
+  )
+}

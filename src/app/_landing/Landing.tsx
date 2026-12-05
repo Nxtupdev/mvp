@@ -138,7 +138,13 @@ function Hero() {
           <p className="md:col-span-7 text-xl sm:text-2xl text-nxtup-muted leading-relaxed max-w-2xl">
             {t('hero.sub')}
           </p>
-          <div className="md:col-span-4 flex md:justify-end items-end gap-4">
+          <div className="md:col-span-4 flex flex-wrap md:justify-end items-end gap-4">
+            <Link
+              href="/demo"
+              className="inline-flex items-center px-6 py-4 border border-nxtup-line font-bold uppercase tracking-[0.2em] text-xs hover:border-nxtup-fg transition-colors"
+            >
+              {t('hero.demo')}
+            </Link>
             <Link
               href="/signup"
               className="group inline-flex items-center gap-3 bg-nxtup-fg text-nxtup-bg px-6 py-4 font-bold uppercase tracking-[0.2em] text-xs hover:bg-nxtup-active transition-colors"

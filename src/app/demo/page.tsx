@@ -75,9 +75,31 @@ export default async function DemoPage() {
 
       <div className="flex-1 w-full max-w-4xl mx-auto px-5 sm:px-8 py-8">
         <p className="text-nxtup-muted text-sm mb-1">{board.shopName}</p>
-        <h1 className="text-2xl sm:text-3xl font-black tracking-tight mb-8">
+        <h1 className="text-2xl sm:text-3xl font-black tracking-tight mb-6">
           Así se ve tu barbería, en vivo y sin trampa
         </h1>
+
+        {/* Entrada al panel completo sin contraseña: POST para que ni el
+            prefetch ni un rastreador abran sesiones. */}
+        <form
+          action="/demo/entrar"
+          method="post"
+          className="mb-10 rounded-2xl border border-nxtup-active/40 bg-nxtup-active/10 p-5 flex flex-col sm:flex-row sm:items-center gap-4"
+        >
+          <div className="flex-1 min-w-0">
+            <p className="font-bold">Entra al panel completo, sin registrarte</p>
+            <p className="text-nxtup-muted text-sm">
+              Es el sistema real: 4 barberos y dos meses de actividad. Prueba todo; se reinicia
+              solo cada 30 minutos.
+            </p>
+          </div>
+          <button
+            type="submit"
+            className="flex-shrink-0 rounded-lg bg-nxtup-active text-black px-5 py-3 text-sm font-bold uppercase tracking-wider hover:brightness-110 transition"
+          >
+            Probar la demo
+          </button>
+        </form>
 
         <section className="mb-10">
           <h2 className="text-nxtup-muted text-[10px] uppercase tracking-[0.3em] font-bold mb-4">

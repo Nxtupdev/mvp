@@ -1,4 +1,5 @@
 import { createClient } from '@/lib/supabase/server'
+import { demoBlockedResponse, isDemoOwner } from '@/lib/demo'
 import { createAdminClient } from '@/lib/supabase/admin'
 import { JULIE_PORT_ENABLED } from '@/lib/billing'
 import { signedMamacitaPost } from '@/lib/mamacita'
@@ -37,6 +38,7 @@ export async function POST(request: Request) {
     data: { user },
   } = await supabase.auth.getUser()
   if (!user) return Response.json({ error: 'No autenticado' }, { status: 401 })
+  if (isDemoOwner(user.email)) return demoBlockedResponse()
 
   const { data: shop } = await supabase
     .from('shops')
