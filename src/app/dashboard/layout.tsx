@@ -151,7 +151,7 @@ export default async function DashboardLayout({
           ~5rem covers the bar (tabs + safe-area inset for iPhone home
           indicator). md+ uses zero because the desktop nav lives in
           the top header. */}
-      <div className="flex-1 flex flex-col pb-20 md:pb-0">
+      <div className={`flex-1 flex flex-col ${isDemo ? 'pb-44 md:pb-32' : 'pb-20 md:pb-0'}`}>
         {children}
       </div>
 
