@@ -38,7 +38,7 @@ const TV_H: Quad = [[910, 87], [1382, 88], [1382, 330], [910, 336]]
 const TV_V: Quad = [[232, 108], [1062, 109], [1054, 551], [235, 557]]
 const TV_P4: Quad = [[230, -32], [1059, -32], [1051, 424], [233, 433]]
 const PHONE_P4: Quad = [[472, 854], [656, 854], [667, 1285], [463, 1289]]
-const PHONE_P5: Quad = [[761, 898], [1010, 895], [1020, 1431], [761, 1438]]
+const PHONE_P5: Quad = [[751, 889], [1022, 888], [1026, 1448], [754, 1448]]
 const TV = { w: 1920, h: 1080 }
 // Columna EN COLA dentro de la captura de la TV (fracciones de ancho y alto).
 const QUEUE_COL = { u0: 0.66, u1: 0.98, v0: 0.11, v1: 0.47 }
@@ -120,12 +120,9 @@ function NavBar() {
           <Link href="/login" className="hidden text-sm text-white/75 transition-colors hover:text-white sm:inline">
             {c.nav.login}
           </Link>
-          <Link
-            href="/demo"
-            className="rounded-full bg-[#f3efe6] px-4 py-2 text-sm font-bold text-black transition-colors hover:bg-white"
-          >
+          <DemoButton className="rounded-full bg-[#f3efe6] px-4 py-2 text-sm font-bold text-black transition-colors hover:bg-white">
             {c.nav.demo}
-          </Link>
+          </DemoButton>
         </div>
       </nav>
     </header>
@@ -134,15 +131,24 @@ function NavBar() {
 
 // ── Piezas comunes ────────────────────────────────────────────────
 
+/** Entra directo al panel de la demo. Es POST, como el botón de /demo, para
+ *  que ni el prefetch ni un rastreador abran sesiones (ver demo/entrar). */
+function DemoButton({ className, children }: { className: string; children: React.ReactNode }) {
+  return (
+    <form action="/demo/entrar" method="post" className="contents">
+      <button type="submit" className={`cursor-pointer ${className}`}>
+        {children}
+      </button>
+    </form>
+  )
+}
+
 function Ctas({ demo, signup }: { demo: string; signup: string }) {
   return (
     <div className="flex gap-2.5 sm:gap-3">
-      <Link
-        href="/demo"
-        className="inline-flex items-center justify-center whitespace-nowrap rounded-full bg-[#f3efe6] px-5 py-3.5 text-[14px] font-bold text-black sm:px-7 sm:py-4 sm:text-[15px] transition-colors hover:bg-white"
-      >
+      <DemoButton className="inline-flex items-center justify-center whitespace-nowrap rounded-full bg-[#f3efe6] px-5 py-3.5 text-[14px] font-bold text-black sm:px-7 sm:py-4 sm:text-[15px] transition-colors hover:bg-white">
         {demo}
-      </Link>
+      </DemoButton>
       <Link
         href="/signup"
         className="inline-flex items-center justify-center whitespace-nowrap rounded-full border border-white/35 px-5 py-3.5 text-[14px] font-bold text-white sm:px-7 sm:py-4 sm:text-[15px] transition-colors hover:border-white hover:bg-white/5"
@@ -153,14 +159,8 @@ function Ctas({ demo, signup }: { demo: string; signup: string }) {
   )
 }
 
-function Stamp({ time, label }: { time: string; label: string }) {
-  return (
-    <p className="flex items-center gap-3">
-      <span className="text-sm font-bold tabular-nums text-white">{time}</span>
-      <span className="h-px w-10 bg-white/30" />
-      <span className="text-[11px] font-bold uppercase tracking-[0.25em] text-white/55">{label}</span>
-    </p>
-  )
+function Stamp({ time }: { time: string }) {
+  return <p className="text-sm font-bold tabular-nums text-white">{time}</p>
 }
 
 /** Capa recortada de la foto de la pared: solo en escritorio (la foto vertical del celular ya la trae). */
@@ -228,7 +228,7 @@ function Hero() {
         className="absolute inset-x-5 bottom-8 sm:inset-x-10 md:inset-x-auto md:bottom-[11%] md:right-[6%] md:w-[min(40rem,44vw)]"
       >
         <div className="animate-[lp-up_0.9s_cubic-bezier(0.22,1,0.36,1)_both] motion-reduce:animate-none">
-          <Stamp time={c.hero.stamp} label="NXTUP" />
+          <Stamp time={c.hero.stamp} />
           <h1
             className="mt-5 font-display leading-[0.9] tracking-[-0.01em] text-white"
             style={{ fontSize: 'clamp(3rem, 6.6vw, 6.2rem)' }}
@@ -270,7 +270,7 @@ function StopScene({
   id: string
   sectionRef: React.RefObject<HTMLElement | null>
   p: MotionValue<number>
-  copy: { stamp: string; label: string; title: string; body: string }
+  copy: { stamp: string; title: string; body: string }
   photo: string
   side: 'left' | 'right'
   screens: ScreenSpec[]
@@ -309,7 +309,7 @@ function StopScene({
           </div>
           <div className="absolute inset-x-0 bottom-0 h-3/5 bg-[linear-gradient(180deg,transparent,rgba(0,0,0,0.9)_70%)] md:hidden" />
           <motion.div style={{ y: textY }} className="absolute inset-x-5 bottom-10 sm:inset-x-10 md:relative md:inset-auto">
-            <Stamp time={copy.stamp} label={copy.label} />
+            <Stamp time={copy.stamp} />
             <h2 className="mt-5 font-display leading-[0.98] text-white" style={{ fontSize: 'clamp(2.3rem, 4.6vw, 4.4rem)' }}>
               {copy.title}
             </h2>
@@ -444,7 +444,7 @@ function Wall() {
           style={{ opacity: text }}
           className="absolute inset-x-5 bottom-10 sm:inset-x-10 md:bottom-[9%] md:left-[6%] md:right-auto md:w-[min(36rem,44vw)]"
         >
-          <Stamp time={c.pared.stamp} label={c.pared.label} />
+          <Stamp time={c.pared.stamp} />
           <h2 className="mt-5 font-display leading-[0.98] text-white" style={{ fontSize: 'clamp(2.3rem, 4.6vw, 4.4rem)' }}>
             {c.pared.title}
           </h2>
@@ -598,7 +598,7 @@ function Final() {
       />
       <div className="relative mx-auto flex h-full max-w-7xl items-start px-5 pt-28 sm:px-10 md:items-center md:justify-end md:pt-0">
         <div className="md:w-[min(38rem,48vw)]">
-          <Stamp time={c.final.stamp} label={c.final.ticket} />
+          <Stamp time={c.final.stamp} />
           <p className="mt-5 font-display leading-[0.85] text-white" style={{ fontSize: 'clamp(4rem, 10vw, 9rem)' }}>
             {c.final.kicker}.
           </p>

@@ -2,7 +2,7 @@
 // i18n-messages porque son copy de marketing que solo usa esta página;
 // el tipo obliga a que los dos idiomas tengan las mismas claves.
 
-type Stop = { stamp: string; label: string; title: string; body: string }
+type Stop = { stamp: string; title: string; body: string }
 
 export type LandingCopy = {
   nav: { login: string; demo: string }
@@ -21,7 +21,7 @@ export type LandingCopy = {
   afuera: Stop
   manifesto: { label: string; quote: string; body1: string; body2: string; body3: string }
   points: { label: string; items: { title: string; body: string }[] }
-  final: { stamp: string; ticket: string; kicker: string; title: string; sub: string; ctaDemo: string; ctaSignup: string }
+  final: { stamp: string; kicker: string; title: string; sub: string; ctaDemo: string; ctaSignup: string }
   footer: { login: string; signup: string; console: string; terms: string; privacy: string }
 }
 
@@ -38,7 +38,6 @@ const es: LandingCopy = {
   },
   puerta: {
     stamp: '10:02 am',
-    label: 'La puerta',
     title: 'Daniel llega y se anota solo.',
     body: 'Usa la tablet de la entrada: pone su teléfono, elige el servicio y ya está en la fila. Si vino antes, NXTUP lo reconoce.',
     ticketLabel: 'Tu turno',
@@ -47,20 +46,17 @@ const es: LandingCopy = {
   },
   pared: {
     stamp: '10:03 am',
-    label: 'La pared',
     title: 'Daniel aparece en la TV, al final de la fila.',
     body: 'Todos ven lo mismo: quién está libre, quién está cortando y quién sigue. Cuando la pantalla lo dice, no hay nada que discutir.',
     caption: 'Daniel, tercero en la fila',
   },
   silla: {
     stamp: '10:24 am',
-    label: 'La silla',
     title: 'Carlos termina y toca Disponible.',
-    body: 'Desde su celular o desde el NXT TAP de su estación. La TV llama al siguiente en orden de llegada y le da dos minutos para sentarse.',
+    body: 'Con un toque en su celular. La TV llama al siguiente en orden de llegada y le da dos minutos para sentarse.',
   },
   afuera: {
     stamp: '6:40 pm',
-    label: 'Afuera',
     title: 'Tú, como dueño, lo ves todo desde donde estés.',
     body: 'La fila en vivo, los cortes de cada barbero y lo que le toca a cada uno por porcentaje. La semana se cierra con un botón.',
   },
@@ -76,13 +72,12 @@ const es: LandingCopy = {
     items: [
       { title: 'FIFO real', body: 'Manda el orden de llegada. Sin atajos ni favoritos.' },
       { title: 'Anti-trampa', body: 'Disponible solo se marca desde el WiFi de la barbería.' },
-      { title: 'NXT TAP', body: 'Un botón físico en cada estación, para el que no quiere sacar el celular.' },
+      { title: 'Desde el celular', body: 'Cada barbero marca Disponible, Ocupado o Descanso desde su teléfono. Nada que comprar ni instalar.' },
       { title: 'Bitácora', body: 'Cada movimiento queda registrado, con hora y nombre.' },
     ],
   },
   final: {
     stamp: '7:58 pm',
-    ticket: 'Turno 1',
     kicker: 'Te toca',
     title: 'Tu barbería es la siguiente.',
     sub: 'Entra a la demo con una barbería funcionando, o crea la tuya en dos minutos. 14 días gratis, sin tarjeta.',
@@ -105,7 +100,6 @@ const en: LandingCopy = {
   },
   puerta: {
     stamp: '10:02 am',
-    label: 'The door',
     title: 'Daniel walks in and checks himself in.',
     body: 'He uses the tablet at the door: types his phone, picks a service and he is in line. If he came before, NXTUP knows him.',
     ticketLabel: 'Your turn',
@@ -114,20 +108,17 @@ const en: LandingCopy = {
   },
   pared: {
     stamp: '10:03 am',
-    label: 'The wall',
     title: 'Daniel shows up on the TV, at the end of the line.',
     body: "Everyone sees the same thing: who's free, who's cutting and who's next. When the screen says it, there's nothing to argue about.",
     caption: 'Daniel, third in line',
   },
   silla: {
     stamp: '10:24 am',
-    label: 'The chair',
     title: 'Carlos finishes and taps Available.',
-    body: 'From his phone or from the NXT TAP at his station. The TV calls the next client in arrival order and gives him two minutes to sit down.',
+    body: 'One tap on his phone. The TV calls the next client in arrival order and gives him two minutes to sit down.',
   },
   afuera: {
     stamp: '6:40 pm',
-    label: 'Outside',
     title: 'You, the owner, see all of it from anywhere.',
     body: "The live line, every barber's cuts and each one's commission split. The week closes with one button.",
   },
@@ -143,13 +134,12 @@ const en: LandingCopy = {
     items: [
       { title: 'Real FIFO', body: 'Arrival order rules. No shortcuts, no favorites.' },
       { title: 'Anti-cheat', body: 'Available can only be set from the shop WiFi.' },
-      { title: 'NXT TAP', body: "A physical button at every station, for barbers who don't want to pull out their phone." },
+      { title: 'From the phone', body: 'Each barber marks Available, Busy or Break from his phone. Nothing to buy or install.' },
       { title: 'Audit log', body: 'Every move is recorded, with time and name.' },
     ],
   },
   final: {
     stamp: '7:58 pm',
-    ticket: 'Turn 1',
     kicker: "You're up",
     title: 'Your shop is next.',
     sub: 'Open the demo with a working shop, or create yours in two minutes. 14 days free, no card.',
