@@ -278,8 +278,31 @@ html, body {
    URL larga, una tabla) dejaba panear la página entera hacia los
    lados y se veía cortada (reporte real con foto). El eje X queda
    clavado; el eje Y queda LIBRE a propósito — el pull-to-refresh
-   es la forma en que los dueños recogen builds nuevos. */
+   es la forma en que los dueños recogen builds nuevos.
+   clip y no hidden: hidden convierte a body en contenedor de scroll y
+   rompe position: sticky (la landing y los headers sticky). hidden
+   queda solo para navegadores viejos que no entienden clip. */
 html,
 body {
   overflow-x: hidden;
+}
+
+@supports (overflow-x: clip) {
+  html,
+  body {
+    overflow-x: clip;
+  }
+}
+
+/* ── Landing pública ─────────────────────────────────────────────────────────
+   lp-up: entrada del texto del hero (CSS y no JS, para que se vea antes de
+   que cargue el JavaScript). lp-drop: la línea de "Baja". */
+@keyframes lp-up {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: none; }
+}
+
+@keyframes lp-drop {
+  from { transform: translateY(-100%); }
+  to   { transform: translateY(200%); }
 }
